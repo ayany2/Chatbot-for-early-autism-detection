@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Privacy Policy - ASDetectBot</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root {
+  --primary: #0A2540;
+  --secondary: #2EC4B6;
+  --bg: #F8FAFC;
+  --text: #1F2933;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --muted: #64748b;
+}
+
+body.dark {
+  --bg: #0f172a;
+  --text: #e5e7eb;
+  --card: #1e293b;
+  --border: #334155;
+  --muted: #94a3b8;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8%;
+  height: 70px;
+  background: var(--card);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background 0.3s, border 0.3s;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: -0.5px;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.logo span { color: #2EC4B6; }
+
+body.dark .logo { color: #ffffff; }
+
+/* dark mode bot icon */
+body.dark .bot-head-circle { fill: #ffffff !important; }
+body.dark .bot-eye-circle  { fill: #0f172a !important; }
+
+nav { display:flex; align-items:center; gap:10px; }
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
+  text-decoration: none;
+  font-family: inherit;
+  border: 1.5px solid transparent;
+}
+.nav-btn svg { width:15px; height:15px; }
+
+.nav-btn-home {
+  color: var(--primary);
+  background: rgba(10,37,64,0.06);
+  border-color: rgba(10,37,64,0.12);
+}
+.nav-btn-home:hover { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(10,37,64,0.2); }
+
+.nav-btn-chat {
+  color: white;
+  background: #2EC4B6;
+  border-color: #2EC4B6;
+}
+.nav-btn-chat:hover { background: var(--primary); border-color: var(--primary); box-shadow: 0 4px 12px rgba(46,196,182,0.35); }
+
+.theme-toggle {
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 15px;
+  color: var(--text);
+  transition: all 0.25s;
+}
+.theme-toggle:hover { border-color: #2EC4B6; background: rgba(46,196,182,0.08); }
+
+/* HERO BANNER */
+.policy-hero {
+  background: linear-gradient(135deg, var(--primary) 0%, #1a4a7a 100%);
+  padding: 60px 8% 50px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.policy-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(46,196,182,0.15) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.policy-hero h1 {
+  font-size: 36px;
+  color: white;
+  font-weight: 700;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.policy-hero h1 span { color: #2EC4B6; }
+
+.policy-hero p {
+  color: rgba(255,255,255,0.75);
+  font-size: 16px;
+  position: relative;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(46,196,182,0.2);
+  border: 1px solid rgba(46,196,182,0.4);
+  color: #2EC4B6;
+  border-radius: 50px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+/* CONTENT */
+.policy-body {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 50px 8% 80px;
+}
+
+/* SECTION CARD */
+.policy-section {
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  padding: 30px 32px;
+  margin-bottom: 20px;
+  transition: background 0.3s, border 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.policy-section::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: #2EC4B6;
+  border-radius: 4px 0 0 4px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.section-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(46,196,182,0.12);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.section-icon svg { width:20px; height:20px; stroke:#2EC4B6; }
+
+.policy-section h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary);
+  transition: color 0.3s;
+}
+
+body.dark .policy-section h2 { color: #e5e7eb; }
+
+.policy-section p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.policy-section p:last-child { margin-bottom: 0; }
+
+.policy-section ul {
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.policy-section ul li {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.7;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.policy-section ul li::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2EC4B6;
+  flex-shrink: 0;
+  margin-top: 8px;
+}
+
+/* CONTACT CARD */
+.contact-card {
+  background: linear-gradient(135deg, rgba(46,196,182,0.08) 0%, rgba(10,37,64,0.05) 100%);
+  border: 1px solid rgba(46,196,182,0.25);
+  border-radius: 16px;
+  padding: 30px 32px;
+  text-align: center;
+  margin-top: 30px;
+}
+
+.contact-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 8px;
+  transition: color 0.3s;
+}
+
+body.dark .contact-card h3 { color: #e5e7eb; }
+
+.contact-card p {
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  background: #2EC4B6;
+  color: white;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.contact-btn:hover {
+  background: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(46,196,182,0.3);
+}
+
+/* BACK BTN */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #2EC4B6;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: 30px;
+  transition: gap 0.2s;
+}
+.back-btn:hover { gap: 12px; }
+
+/* FOOTER */
+.policy-footer {
+  text-align: center;
+  padding: 24px 8%;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+.policy-footer span { color: #2EC4B6; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">
+    <svg width="32" height="32" viewBox="0 0 34 34" fill="none">
+      <circle class="bot-head-circle" cx="17" cy="20" r="13" fill="#0A2540"/>
+      <rect x="15.5" y="3" width="3" height="7" rx="1.5" fill="#2EC4B6"/>
+      <circle cx="17" cy="2.5" r="2.5" fill="#2EC4B6"/>
+      <circle cx="4"  cy="20" r="2.5" fill="#2EC4B6"/>
+      <circle cx="30" cy="20" r="2.5" fill="#2EC4B6"/>
+      <rect x="9" y="15" width="16" height="10" rx="4" fill="#2EC4B6"/>
+      <circle class="bot-eye-circle" cx="13" cy="20" r="2.8" fill="#0A2540"/>
+      <circle cx="13.8" cy="19.2" r="0.9" fill="white"/>
+      <circle class="bot-eye-circle" cx="21" cy="20" r="2.8" fill="#0A2540"/>
+      <circle cx="21.8" cy="19.2" r="0.9" fill="white"/>
+    </svg>
+    ASDetect<span>Bot</span>
+  </div>
+  <nav>
+    <a href="index.html" class="nav-btn nav-btn-home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      Home
+    </a>
+    <a href="chat.html" class="nav-btn nav-btn-chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+      Chatbot
+    </a>
+    <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()">🌙</button>
+  </nav>
+</header>
+
+<!-- HERO BANNER -->
+<div class="policy-hero">
+  <div class="badge">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    </svg>
+    Your Privacy Matters
+  </div>
+  <h1>Privacy <span>Policy</span></h1>
+  <p>Last updated: May 2026 &nbsp;·&nbsp; Effective immediately upon use</p>
+</div>
+
+<!-- CONTENT -->
+<div class="policy-body">
+
+  <a href="login.html" class="back-btn">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"/>
+    </svg>
+    Back to Login
+  </a>
+
+  <!-- 1 -->
+  <div class="policy-section">
+    <div class="section-header">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </div>
+      <h2>1. Introduction</h2>
+    </div>
+    <p>Welcome to <strong>ASDetectBot</strong> — an AI-powered assistant designed to help identify early behavioral indicators associated with Autism Spectrum Disorder (ASD).</p>
+    <p>This Privacy Policy explains how we collect, use, and protect your personal information when you use our platform. By creating an account, you agree to the terms described in this policy.</p>
+  </div>
+
+  <!-- 2 -->
+  <div class="policy-section">
+    <div class="section-header">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+        </svg>
+      </div>
+      <h2>2. Information We Collect</h2>
+    </div>
+    <p>We collect only the information necessary to provide our services:</p>
+    <ul>
+      <li><strong>Account Information:</strong> Username, email address, and password (stored securely).</li>
+      <li><strong>Conversation Data:</strong> Messages exchanged with ASDetectBot to generate responses and improve accuracy.</li>
+      <li><strong>Usage Data:</strong> Pages visited, features used, and session duration for performance analytics.</li>
+      <li><strong>Device Information:</strong> Browser type, operating system, and IP address for security purposes.</li>
+    </ul>
+  </div>
+
+  <!-- 3 -->
+  <div class="policy-section">
+    <div class="section-header">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+        </svg>
+      </div>
+      <h2>3. How We Use Your Information</h2>
+    </div>
+    <p>Your data is used exclusively to:</p>
+    <ul>
+      <li>Provide and personalize the ASDetectBot experience.</li>
+      <li>Process and respond to your chat messages using AI.</li>
+      <li>Maintain the security and integrity of your account.</li>
+      <li>Improve the accuracy and performance of our detection models.</li>
+      <li>Send important service-related notifications (no spam).</li>
+    </ul>
+  </div>
+
+  <!-- 4 -->
+  <div class="policy-section">
+    <div class="section-header">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <h2>4. Data Security</h2>
+    </div>
+    <p>We take your data security seriously. We implement the following measures to protect your information:</p>
+    <ul>
+      <li>All data is stored locally using browser storage during this phase of development.</li>
+      <li>Passwords are never shared or transmitted in plain text.</li>
+      <li>Access to your account requires authentication at every session.</li>
+      <li>We do not sell, rent, or trade your personal information to any third parties.</li>
+    </ul>
+  </div>
+
+  <!-- 5 -->
+  <div class="policy-section">
+    <div class="section-header">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </div>
+      <h2>5. Sensitive Health Information</h2>
+    </div>
+    <p>ASDetectBot is designed to assist in <strong>early detection</strong> of autism-related behaviors. Please be aware:</p>
+    <ul>
+      <li>Information shared in conversations may relate to children's health and behavior.</li>
+      <li>This platform is <strong>not a substitute</strong> for professional medical diagnosis.</li>
+      <li>Conversation data is treated with the highest level of confidentiality.</li>
+      <li>We strongly recommend consulting a licensed healthcare professional for any medical concerns.</li>
+    </ul>
+  </div>
+
+  <!-- 6 -->
+  <div class="policy-section">
+    <div class="section-header">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </div>
+      <h2>6. Your Rights</h2>
+    </div>
+    <p>You have full control over your data. You have the right to:</p>
+    <ul>
+      <li>Access and review all information associated with your account.</li>
+      <li>Request correction of any inaccurate personal data.</li>
+      <li>Delete your account and all associated data at any time.</li>
+      <li>Withdraw consent for data processing by discontinuing use of the platform.</li>
+    </ul>
+  </div>
+
+  <!-- 7 -->
+  <div class="policy-section">
+    <div class="section-header">
+      <div class="section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+        </svg>
+      </div>
+      <h2>7. Changes to This Policy</h2>
+    </div>
+    <p>We may update this Privacy Policy from time to time. Any significant changes will be communicated via a notification on the platform. Continued use of ASDetectBot after changes are made constitutes your acceptance of the updated policy.</p>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-card">
+    <h3>Questions about your privacy?</h3>
+    <p>If you have any questions or concerns about this Privacy Policy, our team is here to help.</p>
+    <a href="mailto:aya.nait_yahia@univ-boumerdes.dz" class="contact-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+      </svg>
+      aya.nait_yahia@univ-boumerdes.dz
+    </a>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="policy-footer">
+  © 2026 <span>ASDetectBot</span>. All rights reserved. &nbsp;·&nbsp; Built with care for early autism detection.
+</div>
+
+<script>
+function toggleTheme() {
+  document.body.classList.toggle('dark');
+  localStorage.setItem('darkMode', document.body.classList.contains('dark'));
+  document.getElementById('themeToggle').textContent =
+    document.body.classList.contains('dark') ? '☀️' : '🌙';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (localStorage.getItem('darkMode') === 'true') {
+    document.body.classList.add('dark');
+    document.getElementById('themeToggle').textContent = '☀️';
+  }
+});
+</script>
+
+</body>
+</html>

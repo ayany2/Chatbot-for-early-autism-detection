@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ASDetectBot</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/main.css">
+<script src="js/Js.js" defer></script>
+<style>
+
+:root {
+  --primary: #0A2540;
+  --secondary: #2EC4B6;
+  --bg: #F8FAFC;
+  --text: #1F2933;
+  --card: #ffffff;
+  --border: #e2e8f0;
+}
+
+body.dark {
+  --bg: #0f172a;
+  --text: #e5e7eb;
+  --card: #1e293b;
+  --border: #2EC4B6;
+}
+
+body.dark .logo { color: #ffffff; }
+body.dark .hero-text h1 { color: #ffffff; }
+body.dark .hero-text p { color: #94a3b8; }
+body.dark .speech-bubble { color: #ffffff; background: #1e293b; }
+body.dark .nav-btn-home { color: #ffffff; }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI',sans-serif; background:var(--bg); color:var(--text); }
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8%;
+  height: 70px;
+  background: var(--card);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: -0.5px;
+}
+
+.logo span { color: var(--secondary); }
+
+/* mini bot f logo */
+.logo-bot {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* buttoms nav */
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
+  text-decoration: none;
+  font-family: inherit;
+  border: 1.5px solid transparent;
+}
+
+.nav-btn-home {
+  color: var(--primary);
+  background: rgba(10,37,64,0.06);
+  border-color: rgba(10,37,64,0.1);
+}
+
+.nav-btn-home:hover {
+  background: var(--primary);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(10,37,64,0.2);
+}
+
+.nav-btn-chat {
+  color: white;
+  background: var(--secondary);
+  border-color: var(--secondary);
+}
+
+.nav-btn-chat:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(46,196,182,0.35);
+}
+
+/* icon svg inside nav */
+.nav-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.theme-toggle {
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 15px;
+  color: var(--text);
+  transition: all 0.25s;
+  margin-left: 6px;
+}
+
+.theme-toggle:hover {
+  border-color: var(--secondary);
+  background: rgba(46,196,182,0.08);
+}
+
+/* hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 60px 8%;
+  gap: 40px;
+  align-items: center;
+  min-height: calc(100vh - 70px);
+}
+
+.hero-text h1 {
+  font-size: 44px;
+  color: var(--primary);
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.hero-text h1 span { color: var(--secondary); }
+
+.hero-text p {
+  font-size: 17px;
+  color: #64748b;
+  margin-bottom: 30px;
+  line-height: 1.7;
+}
+
+.hero-input-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hero-text input {
+  flex: 1;
+  min-width: 200px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.hero-text input:focus {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 4px rgba(46,196,182,0.10);
+}
+
+.hero-text button {
+  padding: 14px 28px;
+  border: none;
+  background: var(--secondary);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.hero-text button:hover {
+  background: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(10,37,64,0.2);
+}
+
+/* Bot scene */
+.bot-scene {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  height: 400px;
+}
+
+/* circles background deco */
+.deco-teal-rect {
+  position: absolute;
+  right: 10px;
+  top: 40px;
+  width: 220px;
+  height: 180px;
+  background: var(--secondary);
+  border-radius: 28px;
+  opacity: 0.18;
+  transform: rotate(6deg);
+}
+
+.deco-dot {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.dot1 { width: 18px; height: 18px; background: var(--primary);    bottom: 60px; right: 30px; opacity: 0.5; }
+.dot2 { width: 12px; height: 12px; background: var(--secondary);  top: 60px;    left: 20px;  opacity: 0.4; }
+.dot3 { width: 30px; height: 30px; background: var(--secondary);  bottom: 80px; left: 40px;  opacity: 0.15; }
+.dot4 { width: 10px; height: 10px; background: var(--primary);    top: 90px;    right: 50px; opacity: 0.3; }
+
+/* robot svg */
+.robot-wrap {
+  position: relative;
+  z-index: 2;
+  animation: float 3.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-18px); }
+}
+
+.robot-svg {
+  width: 240px;
+  height: auto;
+  filter: drop-shadow(0 20px 40px rgba(46,196,182,0.25));
+}
+
+/* bot eyes */
+.eye-left, .eye-right {
+  animation: blink 4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes blink {
+  0%, 88%, 100% { transform: scaleY(1); }
+  92%            { transform: scaleY(0.1); }
+}
+
+/* bot hand */
+.arm-right {
+  animation: wave-arm 2.5s ease-in-out infinite;
+  transform-origin: 85% 42%;
+}
+
+@keyframes wave-arm {
+  0%, 100% { transform: rotate(0deg); }
+  30%       { transform: rotate(-18deg); }
+  60%       { transform: rotate(8deg); }
+}
+
+/* shadow */
+.robot-shadow {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130px;
+  height: 20px;
+  background: rgba(46,196,182,0.2);
+  border-radius: 50%;
+  animation: shadow 3.5s ease-in-out infinite;
+}
+
+@keyframes shadow {
+  0%, 100% { width: 130px; opacity: 0.5; }
+  50%       { width: 90px;  opacity: 0.2; }
+}
+
+/* speach bull */
+.speech-bubble {
+  position: absolute;
+  top: 20px;
+  right: -20px;
+  background: var(--card);
+  border: 2px solid var(--secondary);
+  border-radius: 16px 16px 16px 4px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(46,196,182,0.2);
+  animation: bubble 3.5s ease-in-out infinite;
+  z-index: 3;
+}
+
+@keyframes bubble {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+@media (max-width: 768px) {
+  .hero { grid-template-columns:1fr; padding:40px 6%; text-align:center; }
+  .bot-scene { order: -1; height: 300px; }
+  .robot-svg { width: 180px; }
+  .hero-input-row { justify-content: center; }
+  .hero-text h1 { font-size: 30px; }
+  .speech-bubble { right: 0; font-size: 12px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ====== NAVBAR ====== -->
+<header class="navbar">
+
+  <!-- Logo + mini bot -->
+  <div class="logo">
+    <svg class="logo-bot" viewBox="0 0 34 34" fill="none">
+      <circle cx="17" cy="20" r="13" fill="#0A2540"/>
+      <rect x="15.5" y="3" width="3" height="7" rx="1.5" fill="#2EC4B6"/>
+      <circle cx="17" cy="2.5" r="2.5" fill="#2EC4B6"/>
+      <circle cx="4"  cy="20" r="2.5" fill="#2EC4B6"/>
+      <circle cx="30" cy="20" r="2.5" fill="#2EC4B6"/>
+      <rect x="9" y="15" width="16" height="10" rx="4" fill="#2EC4B6"/>
+      <circle cx="13" cy="20" r="2.8" fill="#0A2540"/>
+      <circle cx="13.8" cy="19.2" r="0.9" fill="white"/>
+      <circle cx="21" cy="20" r="2.8" fill="#0A2540"/>
+      <circle cx="21.8" cy="19.2" r="0.9" fill="white"/>
+    </svg>
+    ASDetect<span>Bot</span>
+  </div>
+
+  <!-- Nav buttons -->
+  <nav>
+    <a href="login.html" class="nav-btn nav-btn-home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+      Login / Sign Up
+    </a>
+
+    <a href="chat.html" class="nav-btn nav-btn-chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+      Chatbot
+    </a>
+
+    <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()">🌙</button>
+  </nav>
+</header>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+
+  <!-- left text -->
+  <div class="hero-text">
+    <h1>Early <span>Autism</span> Detection Assistant</h1>
+    <p>Describe a behavior you're concerned about and start a conversation with our AI chatbot.</p>
+    <div class="hero-input-row">
+      <input id="firstMessage" placeholder="Example: My child avoids eye contact">
+      <button onclick="startChat()">Start Chat</button>
+    </div>
+  </div>
+
+  <!-- bot -->
+  <div class="bot-scene">
+
+    <!-- deco -->
+    <div class="deco-teal-rect"></div>
+    <div class="deco-dot dot1"></div>
+    <div class="deco-dot dot2"></div>
+    <div class="deco-dot dot3"></div>
+    <div class="deco-dot dot4"></div>
+
+    <!-- speech bull -->
+    <div class="speech-bubble">Hi! How can I help? 👋</div>
+
+    <div class="robot-wrap">
+      <!--bot -->
+      <svg class="robot-svg" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- -->
+        <rect x="68" y="2" width="6" height="22" rx="3" fill="#1a1a2e"/>
+        <circle cx="71" cy="2" r="6" fill="#2EC4B6"/>
+
+        <!-- -->
+        <rect x="126" y="2" width="6" height="22" rx="3" fill="#1a1a2e"/>
+        <circle cx="129" cy="2" r="6" fill="#2EC4B6"/>
+
+        <!-- head -->
+        <ellipse cx="100" cy="90" rx="72" ry="72" fill="#1a2744"/>
+
+        <!-- eyes -->
+        <rect x="42" y="64" width="116" height="54" rx="27" fill="#2EC4B6"/>
+
+        <!-- left eye -->
+        <g class="eye-left">
+          <circle cx="74" cy="91" r="20" fill="#1a2744"/>
+          <circle cx="74" cy="91" r="13" fill="#1a2744"/>
+          <circle cx="80" cy="85" r="5" fill="white"/>
+          <circle cx="83" cy="82" r="2" fill="white" opacity="0.7"/>
+        </g>
+
+        <!-- right eye-->
+        <g class="eye-right">
+          <circle cx="126" cy="91" r="20" fill="#1a2744"/>
+          <circle cx="126" cy="91" r="13" fill="#1a2744"/>
+          <circle cx="132" cy="85" r="5" fill="white"/>
+          <circle cx="135" cy="82" r="2" fill="white" opacity="0.7"/>
+        </g>
+
+        <!-- smile -->
+        <path d="M78 118 Q100 134 122 118" stroke="#2EC4B6" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+        <!-- white body-->
+        <rect x="52" y="155" width="96" height="80" rx="20" fill="#f0f4f8"/>
+        <rect x="62" y="165" width="76" height="60" rx="14" fill="#e2eaf3"/>
+
+        <!-- -->
+        <circle cx="100" cy="195" r="10" fill="#2EC4B6" opacity="0.3"/>
+        <circle cx="100" cy="195" r="5"  fill="#2EC4B6"/>
+
+        <!-- left hand -->
+        <rect x="22" y="158" width="28" height="58" rx="14" fill="#f0f4f8"/>
+        <circle cx="36" cy="222" r="14" fill="#f0f4f8"/>
+
+        <!-- hand animation -->
+        <g class="arm-right">
+          <!-- arm -->
+          <rect x="150" y="140" width="28" height="58" rx="14" fill="#f0f4f8" transform="rotate(-35 164 155)"/>
+          <!-- palm -->
+          <ellipse cx="176" cy="128" rx="16" ry="18" fill="#f0f4f8"/>
+          <!-- fingers -->
+          <rect x="162" y="108" width="8"  height="22" rx="4" fill="#f0f4f8"/>
+          <rect x="172" y="104" width="8"  height="26" rx="4" fill="#f0f4f8"/>
+          <rect x="182" y="108" width="8"  height="22" rx="4" fill="#f0f4f8"/>
+        </g>
+
+        <!-- foots -->
+        <rect x="58"  y="232" width="36" height="28" rx="12" fill="#d0dbe8"/>
+        <rect x="106" y="232" width="36" height="28" rx="12" fill="#d0dbe8"/>
+
+      </svg>
+
+      <!-- shadow -->
+      <div class="robot-shadow"></div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+function startChat() {
+  const msg = document.getElementById("firstMessage").value;
+  if (msg) localStorage.setItem("firstMessage", msg);
+  window.location.href = "chat.html";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (localStorage.getItem("darkMode") === "true") {
+    document.body.classList.add("dark");
+  }
+});
+</script>
+
+</body>
+</html>
